@@ -196,6 +196,13 @@ button.btn:hover,button.btn:focus-visible,button.btn:active{transform:translateY
 button.btn.copied{background:var(--pink);border-color:var(--pink);color:#0f1512}
 button.btn small{color:var(--mute);font-size:.82rem;transition:color .2s}
 button.btn:hover small,button.btn:focus-visible small,button.btn:active small,button.btn.copied small{color:#0f1512}
+
+/* === YouTube 본계/부계 펼침 버튼 === */
+.yt-sub{display:none;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.yt-sub.open{display:grid}
+.yt-sub .btn{min-height:42px;padding:8px 12px;font-size:.86rem;border-style:dashed;border-color:rgba(154,176,160,.45);background:rgba(154,176,160,.08)}
+.yt-sub .btn small{font-size:.74rem;color:var(--mute);margin-left:3px}
+.yt-sub .btn:hover small,.yt-sub .btn:focus-visible small,.yt-sub .btn:active small{color:#0f1512}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
@@ -216,9 +223,14 @@ button.btn:hover small,button.btn:focus-visible small,button.btn:active small,bu
   </ul>
   <h2>⋆ Links ⋆</h2>
   <div class="links">
-    <a class="btn" href="https://www.youtube.com/@%EB%B2%BC%EB%A5%B4%EC%88%98%ED%94%84" target="_blank" rel="noopener"><span>⋆｡˚ ▷ YouTube ˚｡⋆</span></a>
+    <button type="button" class="btn" id="yt-toggle" aria-expanded="false" aria-controls="yt-sub"><span>⋆｡˚ ▷ YouTube ˚｡⋆</span></button>
+    <div class="yt-sub" id="yt-sub">
+      <a class="btn" href="https://www.youtube.com/@%EB%B3%84%EC%88%B2%EC%9D%B8%EB%8D%B0%EC%9A%94" target="_blank" rel="noopener"><span>본계 <small>@별숲인데요</small></span></a>
+      <a class="btn" href="https://www.youtube.com/@%EB%B2%BC%EB%A5%B4%EC%88%98%ED%94%84" target="_blank" rel="noopener"><span>부계 <small>@벼르수프</small></span></a>
+    </div>
     <a class="btn" href="https://steamcommunity.com/id/byeolsup101/" target="_blank" rel="noopener"><span>⋆｡˚ ✦ Steam ˚｡⋆</span></a>
     <a class="btn" href="https://open.spotify.com/user/31zrg3qpze37twca376v67d7k5ji" target="_blank" rel="noopener"><span>⋆｡˚ ♫ Spotify ˚｡⋆</span></a>
+    <a class="btn" href="https://asked.kr/starforest101" target="_blank" rel="noopener"><span>⋆｡˚ ✎ Asked ˚｡⋆</span></a>
     <button type="button" class="btn" id="dc-copy" data-id="i3yeol._.f0rest"><span>⋆｡˚ ◈ Discord ˚｡⋆</span></button>
   </div>
   <p class="site-foot">© Byeolsup · 무단 전재·불펌 금지</p>
@@ -312,6 +324,16 @@ document.addEventListener('dragstart',e=>{if(e.target.closest('.pic,.collage img
       }catch{}
       ta.remove();
     }
+  });
+})();
+</script>
+<script>
+(function(){
+  const t=document.getElementById('yt-toggle'),s=document.getElementById('yt-sub');
+  if(!t||!s)return;
+  t.addEventListener('click',()=>{
+    const open=s.classList.toggle('open');
+    t.setAttribute('aria-expanded',String(open));
   });
 })();
 </script>
